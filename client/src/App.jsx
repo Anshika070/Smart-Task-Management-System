@@ -16,7 +16,7 @@ export default function App() {
   const [dark, setDark] = useState(
     () => localStorage.getItem("taskflow-theme") === "dark",
   );
-  const { tasks, save, toggle, remove } = useTasks();
+  const { tasks, save, toggle, remove } = useTasks(user);
   const [page, setPage] = useState("Dashboard");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
@@ -194,7 +194,7 @@ export default function App() {
       )}
       {editing && (
         <TaskFormModal
-           task={editing?._id ? editing : null}
+          task={editing?._id ? editing : null}
           onClose={() => setEditing(null)}
           onSave={save}
         />

@@ -20,13 +20,16 @@ export function AuthProvider({ children }) {
     saveSession(await authService.login(credentials));
   const register = async (details) =>
     saveSession(await authService.register(details));
-  const continueAsGuest = () =>
+  const continueAsGuest = () => {
+    localStorage.removeItem("token");
+
     saveSession({
       id: "guest",
       name: "Guest user",
       email: "guest@taskflow.local",
       isGuest: true,
     });
+  };
   const logout = () => {
     localStorage.removeItem(SESSION_KEY);
     localStorage.removeItem("token");
