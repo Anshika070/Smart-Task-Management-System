@@ -39,7 +39,7 @@ export default function AppLayout({
           <span>
             <Check size={17} />
           </span>
-          taskflow
+          Planora
         </div>
 
         <nav>
