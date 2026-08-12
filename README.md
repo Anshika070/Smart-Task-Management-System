@@ -1,6 +1,6 @@
-# 🚀 TaskFlow AI – Smart Task Management System
+# 🚀 Planora AI – Smart Task Management System
 
-TaskFlow AI is a modern full-stack MERN application that helps users manage their daily tasks efficiently using Artificial Intelligence.
+Planora AI is a modern full-stack MERN application that helps users manage their daily tasks efficiently using Artificial Intelligence.
 
 Users can create, organize, track, and manage tasks while leveraging AI-powered voice input to automatically generate structured tasks from natural language.
 
@@ -89,7 +89,7 @@ AI generates:
 # 📁 Project Structure
 
 ```
-TaskFlow-AI
+Planora-AI
 │
 ├── client
 │   ├── src

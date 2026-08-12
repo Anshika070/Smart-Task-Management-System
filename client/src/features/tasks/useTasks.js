@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { taskService } from "../../services/taskService";
 
-const GUEST_TASKS_KEY = "taskflow-guest-tasks";
+const GUEST_TASKS_KEY = "planora-guest-tasks";
 
 export function useTasks(user) {
   const [tasks, setTasks] = useState([]);

@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState } from "react";
 import { authService } from "../../services/authService";
 const AuthContext = createContext(null);
-const SESSION_KEY = "taskflow-session";
+const SESSION_KEY = "planora-session";
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() =>
     JSON.parse(localStorage.getItem(SESSION_KEY)),
@@ -26,7 +26,7 @@ export function AuthProvider({ children }) {
     saveSession({
       id: "guest",
       name: "Guest user",
-      email: "guest@taskflow.local",
+      email: "guest@planora.local",
       isGuest: true,
     });
   };

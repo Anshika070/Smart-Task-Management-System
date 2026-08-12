@@ -14,7 +14,7 @@ import { useAuth } from "./features/auth/AuthContext";
 export default function App() {
   const { user, logout } = useAuth();
   const [dark, setDark] = useState(
-    () => localStorage.getItem("taskflow-theme") === "dark",
+    () => localStorage.getItem("planora-theme") === "dark",
   );
   const { tasks, save, toggle, remove } = useTasks(user);
   const [page, setPage] = useState("Dashboard");
@@ -24,7 +24,7 @@ export default function App() {
   const [showAi, setShowAi] = useState(false);
   useEffect(() => {
     document.body.classList.toggle("dark", dark);
-    localStorage.setItem("taskflow-theme", dark ? "dark" : "light");
+    localStorage.setItem("planora-theme", dark ? "dark" : "light");
   }, [dark]);
 
   const todayTasks = tasks.filter((task) => {

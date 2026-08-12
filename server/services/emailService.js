@@ -198,7 +198,7 @@ async function sendReminderEmail(user, task) {
           color:#666;
           font-size:13px;
       ">
-          Taskflow • Smart Task Management System
+          Planora • Smart Task Management System
       </div>
 
     </div>
@@ -207,7 +207,7 @@ async function sendReminderEmail(user, task) {
   `;
 
   await transporter.sendMail({
-    from: `"Taskflow" <${process.env.EMAIL_USER}>`,
+    from: `"Planora" <${process.env.EMAIL_USER}>`,
     to: user.email,
     subject: `⏰ Reminder: ${task.title}`,
     html,

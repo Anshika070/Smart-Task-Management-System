@@ -91,7 +91,7 @@ export default function AuthScreen({ isDark, onToggleTheme }) {
           Continue as guest
         </button>
         <p className="auth-switch">
-          {mode === "login" ? "New to Taskflow?" : "Already have an account?"}{" "}
+          {mode === "login" ? "New to Planora?" : "Already have an account?"}{" "}
           <button
             onClick={() => {
               setMode(mode === "login" ? "register" : "login");
