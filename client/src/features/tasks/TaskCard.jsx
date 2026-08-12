@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   CalendarDays,
   Check,
@@ -9,6 +9,7 @@ import {
 import { displayDueDate } from "./taskHelpers";
 import "./TaskCard.css";
 export default function TaskCard({ task, onToggle, onEdit, onDelete }) {
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const time =
     task.time &&
     new Date(`1970-01-01T${task.time}`).toLocaleTimeString([], {
@@ -42,9 +43,41 @@ export default function TaskCard({ task, onToggle, onEdit, onDelete }) {
       <button onClick={onEdit}>
         <MoreHorizontal size={20} />
       </button>
-      <button className="danger" onClick={() => onDelete(task._id)}>
+      <button 
+        className="danger" 
+        onClick={() => setShowDeleteConfirm(true)}
+      >
         <Trash2 size={17} />
       </button>
+
+      {showDeleteConfirm && (
+        <div className="overlay">
+          <div className="modal" style={{ width: 'min(350px, 100%)', textAlign: 'center' }}>
+            <div style={{ marginBottom: '16px', color: '#db6570' }}>
+              <Trash2 size={40} style={{ margin: '0 auto' }} />
+            </div>
+            <h2 style={{ marginBottom: '8px' }}>Delete Task?</h2>
+            <p style={{ marginBottom: '24px' }}>Are you sure you want to delete this task? This action cannot be undone.</p>
+            <div className="two-cols">
+              <button 
+                onClick={() => setShowDeleteConfirm(false)}
+                style={{ padding: '12px', borderRadius: '8px', border: '1px solid var(--line)', fontWeight: '600' }}
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={() => {
+                  setShowDeleteConfirm(false);
+                  onDelete(task._id);
+                }}
+                style={{ padding: '12px', borderRadius: '8px', background: '#db6570', color: '#fff', fontWeight: '600' }}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
