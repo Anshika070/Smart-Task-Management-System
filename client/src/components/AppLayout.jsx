@@ -97,7 +97,7 @@ export default function AppLayout({
             </button>
             <h1>
               {activePage === "Dashboard"
-                ? `Good morning, ${user.name.split(" ")[0]}!`
+                ? `Hello, ${user.name.split(" ")[0]}!`
                 : activePage}
             </h1>
 
