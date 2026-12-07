@@ -187,6 +187,25 @@ export default function App() {
       isDark={dark}
       onToggleTheme={() => setDark((value) => !value)}
     >
+      
+      <div
+        style={{
+          background: "#ede9fe",
+          border: "2px solid #7c3aed",
+          borderRadius: "12px",
+          padding: "16px 20px",
+          marginBottom: "20px",
+          color: "#4c1d95",
+        }}
+      >
+        <h2 style={{ margin: "0 0 6px" }}>
+          🚀 Planora UI Deployment Test
+        </h2>
+        <p style={{ margin: 0 }}>
+          New frontend version deployed through Azure DevOps CI/CD!
+        </p>
+      </div>
+
       {page === "Categories" ? (
         <CategoryOverview tasks={tasks} onOpenCategory={openCategory} />
       ) : (
